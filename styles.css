@@ -1,0 +1,141 @@
+:root {
+  color-scheme: light;
+  --ink: #211331;
+  --plum: #34204b;
+  --iris: #ded0f5;
+  --light: #f9f6fc;
+  --line: #cbbadd;
+  --white: #fff;
+  --display: "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--light); color: var(--ink); font: 1rem/1.6 "Segoe UI", system-ui, sans-serif; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+[id] { scroll-margin-block-start: 1.5rem; }
+.wrap { width: min(81rem, 100% - 2 * clamp(1.15rem, 4vw, 4rem)); margin-inline: auto; }
+.skip { position: absolute; z-index: 1; inset: .5rem auto auto .5rem; padding: .5rem 1rem; background: var(--white); transform: translateY(-150%); }
+.skip:focus { transform: none; }
+
+.masthead { background: var(--light); border-bottom: 1px solid var(--line); }
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  row-gap: .75rem;
+  padding-block: 1rem;
+}
+.brand { text-decoration: none; font: 700 1rem/1.3 var(--display); }
+.masthead nav { display: flex; flex-wrap: wrap; gap: .5rem clamp(1rem, 2.5vw, 2rem); }
+.masthead nav a { text-decoration: none; }
+.masthead nav a:hover, .socials a:hover { text-decoration: underline; text-underline-offset: .22em; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.8rem;
+  padding: .55rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: 2rem;
+  text-align: center;
+  font-size: .92rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.pill:hover { background: var(--plum); color: var(--white); }
+.pill-fill { background: var(--plum); border-color: var(--plum); color: var(--white); }
+.pill-fill:hover { background: var(--ink); }
+.pill-light { background: var(--iris); border-color: var(--iris); color: var(--ink); }
+.pill-light:hover { background: var(--white); color: var(--ink); }
+
+.intro { padding: clamp(2.2rem, 5vw, 4.7rem) 0 clamp(2.4rem, 5vw, 5rem); background: var(--iris); }
+.intro-copy, .section-intro { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); align-items: end; gap: 1.35rem 3rem; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--display); line-height: 1.04; letter-spacing: -.04em; }
+h1 { font-size: clamp(2.7rem, 6.1vw, 6rem); font-weight: 700; }
+h2 { font-size: clamp(2rem, 4.1vw, 4rem); }
+h3 { font-size: clamp(1.4rem, 2.6vw, 2.45rem); }
+h4 { font-size: 1.25rem; }
+p { margin: 0; }
+.intro-copy p { max-width: 29ch; font-size: clamp(1.05rem, 1.5vw, 1.3rem); }
+
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: clamp(1.6rem, 4vw, 3.3rem);
+}
+.offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: stretch;
+  overflow: hidden;
+  background: #f6f0fd;
+  border-radius: 1.15rem;
+}
+.offer h2 { font-size: clamp(1.35rem, 2.6vw, 2.55rem); }
+.offer p { margin-top: .55rem; }
+.offer .pill { margin-top: .85rem; }
+.offer-copy { align-self: center; padding: clamp(1rem, 2.4vw, 2.1rem); grid-column: 1; grid-row: 1; }
+.offer-photo { display: grid; place-items: center; min-width: 0; background: #c9b8e4; grid-column: 2; grid-row: 1; }
+.offer-photo img { display: block; width: 100%; height: auto; }
+.offer-main { grid-row: span 2; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); background: var(--ink); color: var(--white); }
+.offer-main .offer-copy { padding: clamp(1.25rem, 3vw, 3rem); }
+.offer-main h2 { font-size: clamp(2rem, 4vw, 4rem); }
+.offer-main .offer-photo { background: #302241; }
+.offer-photo-work { background: #e9ddf9; }
+.offer-photo-work .offer-photo { background: #100e11; }
+.offer-vocal .offer-photo { background: #af805e; }
+
+.section { padding-block: clamp(3rem, 7vw, 6.5rem); }
+.prose p + p, .service-panel p + p { margin-top: .8rem; }
+.formats-title { margin: clamp(2rem, 5vw, 4rem) 0 1.1rem; }
+.formats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .7rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.formats li { background: var(--white); border: 1px solid var(--line); border-radius: .85rem; padding: 1.25rem; }
+.formats li p { margin-top: .45rem; }
+.matrix-action { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem 1rem; margin-top: 1.4rem; }
+.matrix-action .text-link { text-underline-offset: .22em; }
+
+.service-section { background: var(--iris); padding-block: clamp(1.5rem, 4vw, 3.5rem); }
+.service-grid, .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.service-panel { border-radius: 1.15rem; padding: clamp(1.4rem, 4vw, 3.5rem); }
+.service-panel h2 { margin-bottom: 1rem; }
+.service-panel p { max-width: 48ch; }
+.service-panel .pill { margin-top: 1.2rem; }
+.photo-panel { background: var(--plum); color: var(--white); }
+.vocal-panel { background: #f6f0fd; }
+.contact-section .section-intro { padding-bottom: 1.4rem; }
+.contact-grid section { border-top: 1px solid var(--line); padding-top: 1rem; }
+.contact-grid section:target { border-top-color: var(--accent); }
+.contact-grid h3 { font-size: 1.3rem; }
+.socials { display: flex; flex-wrap: wrap; gap: .4rem 1rem; list-style: none; padding: 0; margin: .85rem 0 0; }
+.socials a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+
+@media (max-width: 56rem) {
+  .showcase { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .offer-main { grid-column: 1 / -1; grid-row: auto; }
+  .offer-main .offer-photo img { max-width: 16rem; }
+  .offer:not(.offer-main) { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
+
+@media (max-width: 39rem) {
+  .intro-copy, .section-intro, .showcase, .service-grid, .contact-grid { grid-template-columns: 1fr; }
+  .header-inner nav { order: 2; flex-basis: 100%; font-size: .9rem; }
+  .offer-main { grid-column: auto; }
+  .offer-main h2 { font-size: 1.7rem; }
+  .offer-main .offer-copy { padding: 1rem; }
+  .offer p { font-size: .94rem; }
+  .formats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .formats li { padding: .8rem; }
+  .formats h4 { font-size: 1rem; letter-spacing: -.02em; }
+}
